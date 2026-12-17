@@ -1,4 +1,7 @@
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
+  IonButton,
   IonContent,
   IonIcon,
   IonItem,
@@ -10,21 +13,21 @@ import {
   IonNote,
 } from '@ionic/react';
 import {
-  archiveOutline,
-  archiveSharp,
-  bookmarkOutline,
-  heartOutline,
-  heartSharp,
-  mailOutline,
-  mailSharp,
-  paperPlaneOutline,
-  paperPlaneSharp,
-  trashOutline,
-  trashSharp,
-  warningOutline,
-  warningSharp,
+  logInOutline,
+  logInSharp,
+  logOutOutline,
+  pawOutline,
+  peopleOutline,
+  peopleSharp,
+  storefrontOutline,
+  storefrontSharp,
 } from 'ionicons/icons';
-import { useLocation } from 'react-router-dom';
+import {
+  AUTH_EVENT,
+  carregarUsuarioLogado,
+  limparUsuarioLogado,
+  Usuario,
+} from '../types/petshop';
 import './Menu.css';
 
 interface AppPage {
@@ -36,79 +39,96 @@ interface AppPage {
 
 const appPages: AppPage[] = [
   {
-    title: 'Inbox',
-    url: '/folder/Inbox',
-    iosIcon: mailOutline,
-    mdIcon: mailSharp,
+    title: 'Loja & Produtos',
+    url: '/produtos',
+    iosIcon: storefrontOutline,
+    mdIcon: storefrontSharp,
   },
   {
-    title: 'Outbox',
-    url: '/folder/Outbox',
-    iosIcon: paperPlaneOutline,
-    mdIcon: paperPlaneSharp,
+    title: 'Cadastro de Usuários',
+    url: '/usuarios',
+    iosIcon: peopleOutline,
+    mdIcon: peopleSharp,
   },
   {
-    title: 'Favorites',
-    url: '/folder/Favorites',
-    iosIcon: heartOutline,
-    mdIcon: heartSharp,
-  },
-  {
-    title: 'Archived',
-    url: '/folder/Archived',
-    iosIcon: archiveOutline,
-    mdIcon: archiveSharp,
-  },
-  {
-    title: 'Trash',
-    url: '/folder/Trash',
-    iosIcon: trashOutline,
-    mdIcon: trashSharp,
-  },
-  {
-    title: 'Spam',
-    url: '/folder/Spam',
-    iosIcon: warningOutline,
-    mdIcon: warningSharp,
+    title: 'Entrar (Login)',
+    url: '/login',
+    iosIcon: logInOutline,
+    mdIcon: logInSharp,
   },
 ];
 
-const labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
-
 const Menu: React.FC = () => {
   const location = useLocation();
+  const [usuarioLogado, setUsuarioLogado] = useState<Usuario | null>(() =>
+    carregarUsuarioLogado()
+  );
+
+  useEffect(() => {
+    const sincronizarSessao = () => {
+      setUsuarioLogado(carregarUsuarioLogado());
+    };
+    window.addEventListener(AUTH_EVENT, sincronizarSessao);
+    return () => window.removeEventListener(AUTH_EVENT, sincronizarSessao);
+  }, []);
 
   return (
     <IonMenu contentId="main" type="overlay">
-      <IonContent>
-        <IonList id="inbox-list">
-          <IonListHeader>Inbox</IonListHeader>
-          <IonNote>hi@ionicframework.com</IonNote>
-          {appPages.map((appPage, index) => {
-            return (
-              <IonMenuToggle key={index} autoHide={false}>
-                <IonItem
-                  className={location.pathname === appPage.url ? 'selected' : ''}
-                  routerLink={appPage.url}
-                  routerDirection="none"
-                  lines="none"
-                  detail={false}
-                >
-                  <IonIcon aria-hidden="true" slot="start" ios={appPage.iosIcon} md={appPage.mdIcon} />
-                  <IonLabel>{appPage.title}</IonLabel>
-                </IonItem>
-              </IonMenuToggle>
-            );
-          })}
-        </IonList>
+      <IonContent className="pet-menu-content">
+        <IonList id="pet-menu-list" lines="none">
+          <div className="menu-brand">
+            <div className="menu-brand-icon">
+              <IonIcon icon={pawOutline} />
+            </div>
+            <div>
+              <IonListHeader className="menu-brand-title">
+                Patinhas &amp; Carinho
+              </IonListHeader>
+              <IonNote className="menu-brand-subtitle">
+                Cuidado pro seu pet todos os dias
+              </IonNote>
+            </div>
+          </div>
 
-        <IonList id="labels-list">
-          <IonListHeader>Labels</IonListHeader>
-          {labels.map((label, index) => (
-            <IonItem lines="none" key={index}>
-              <IonIcon aria-hidden="true" slot="start" icon={bookmarkOutline} />
-              <IonLabel>{label}</IonLabel>
-            </IonItem>
+          {usuarioLogado && (
+            <div className="menu-user-box">
+              <p className="menu-user-name">
+                Olá, {usuarioLogado.nome.split(' ')[0]}!
+              </p>
+              <span className="menu-user-pet">
+                Tutor(a) de {usuarioLogado.nomePet}
+              </span>
+              <IonButton
+                fill="clear"
+                size="small"
+                color="medium"
+                className="menu-logout-btn"
+                onClick={limparUsuarioLogado}
+              >
+                <IonIcon slot="start" icon={logOutOutline} />
+                Sair
+              </IonButton>
+            </div>
+          )}
+
+          {appPages.map((appPage) => (
+            <IonMenuToggle key={appPage.url} autoHide={false}>
+              <IonItem
+                className={
+                  location.pathname === appPage.url ? 'selected' : ''
+                }
+                routerLink={appPage.url}
+                routerDirection="none"
+                detail={false}
+              >
+                <IonIcon
+                  slot="start"
+                  ios={appPage.iosIcon}
+                  md={appPage.mdIcon}
+                />
+                <IonLabel>{appPage.title}</IonLabel>
+              </IonItem>
+            </IonMenuToggle>
           ))}
         </IonList>
       </IonContent>

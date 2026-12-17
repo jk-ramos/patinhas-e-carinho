@@ -1,0 +1,285 @@
+.usuarios-content {
+  --background: var(--ion-background-color);
+}
+
+.page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 88px;
+}
+
+.usuarios-hero {
+  background: linear-gradient(135deg, #d8f1fa 0%, #d4f5ec 100%);
+  border: 1px solid #bce4e8;
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #164b5c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.usuarios-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #103242;
+}
+
+.usuarios-hero p {
+  margin: 0;
+  max-width: 600px;
+  line-height: 1.5;
+  color: #2c5263;
+  font-size: 0.94rem;
+}
+
+.usuarios-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.stats-chip {
+  --background: #ffffff;
+  --color: #164b5c;
+  margin: 0;
+  font-weight: 600;
+  border: 1px solid #c3e6e2;
+}
+
+.btn-novo-usuario {
+  font-weight: 700;
+  --border-radius: 14px;
+}
+
+.pet-searchbar {
+  --background: #ffffff;
+  --color: #173240;
+  --placeholder-color: #6b8896;
+  --icon-color: #3d9ab8;
+  --border-radius: 16px;
+  --box-shadow: 0 4px 14px rgba(23, 50, 64, 0.05);
+  padding: 0;
+  margin-bottom: 18px;
+}
+
+.usuarios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.usuario-card {
+  margin: 0;
+  border-radius: 20px;
+  border: 1px solid #cce7e5;
+  box-shadow: 0 8px 22px rgba(24, 68, 84, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.usuario-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(24, 68, 84, 0.11);
+}
+
+.usuario-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.usuario-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.avatar-blue {
+  background: #cdebf8;
+  color: #144d66;
+}
+
+.avatar-aqua {
+  background: #c5f0e5;
+  color: #134f44;
+}
+
+.usuario-info h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #123447;
+}
+
+.usuario-data {
+  font-size: 0.78rem;
+  color: #638291;
+}
+
+.pet-tag {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #f0faf8;
+  border: 1px solid #d2eeea;
+  font-size: 0.88rem;
+  color: #1a4752;
+  margin-bottom: 12px;
+}
+
+.pet-tag ion-icon {
+  color: #2f9c88;
+  font-size: 1.05rem;
+}
+
+.usuario-contatos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.usuario-contatos p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #3f5d6b;
+  word-break: break-word;
+}
+
+.usuario-contatos ion-icon {
+  color: #4aa9c9;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.usuario-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  border-top: 1px solid #e6f3f2;
+  padding-top: 10px;
+}
+
+.empty-state {
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #9fd8d6;
+  border-radius: 22px;
+  padding: 40px 20px;
+}
+
+.empty-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #dcf5ef;
+  color: #258778;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.empty-state h3 {
+  margin: 0 0 6px;
+  color: #123447;
+}
+
+.empty-state p {
+  margin: 0 0 18px;
+  color: #5a7785;
+}
+
+/* Modal compartilhado */
+.pet-modal {
+  --border-radius: 20px;
+}
+
+.modal-content {
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 16px;
+  --padding-bottom: 24px;
+  --background: #f6fcfb;
+}
+
+.modal-intro {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #456575;
+}
+
+.pet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pet-input-item {
+  --background: #ffffff;
+  --border-radius: 14px;
+  --padding-start: 14px;
+  --inner-padding-end: 10px;
+  border: 1px solid #c6e4e6;
+  border-radius: 14px;
+}
+
+.pet-input-item ion-icon {
+  color: #3da3c2;
+}
+
+.btn-submit-pet {
+  margin-top: 10px;
+  height: 48px;
+  font-weight: 700;
+  --border-radius: 14px;
+}
+
+@media (max-width: 600px) {
+  .usuarios-hero-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
